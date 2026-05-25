@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹球游戏</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-top">
+        <h1 data-i18n="title">弹球游戏</h1>
+        <div class="lang-switch" role="group" aria-labelledby="lang-label">
+          <span id="lang-label" class="lang-label" data-i18n="langSwitch">语言</span>
+          <button type="button" class="lang-btn active" data-lang="zh" aria-pressed="true" data-i18n="langZh">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" data-i18n="langEn">EN</button>
+        </div>
+      </div>
+      <p class="tagline" data-i18n="tagline">弹球击碎砖块，别让球落地。</p>
+    </header>
+
+    <main class="game-shell">
+      <div class="hud">
+        <div class="stat">
+          <span class="stat-label" data-i18n="score">得分</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="level">关卡</span>
+          <span id="level" class="stat-value">1</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="lives">生命</span>
+          <span id="lives" class="stat-value">3</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="800" height="520" data-i18n-aria="canvasAria" aria-label="弹球游戏区域"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <p id="overlay-title" class="overlay-title"></p>
+          <p id="overlay-sub" class="overlay-sub"></p>
+          <button id="overlay-btn" type="button" class="btn" data-i18n="play">开始</button>
+        </div>
+      </div>
+
+      <p class="hint" data-i18n-html="hint">
+        移动：<kbd>←</kbd> <kbd>→</kbd> 或鼠标 · 暂停：<kbd>空格</kbd> · 发球：点击或 <kbd>空格</kbd>
+      </p>
+    </main>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
